@@ -1,17 +1,44 @@
 package model;
 
-import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 
 import java.math.BigDecimal;
 
+@EqualsAndHashCode()
 @Getter
-@AllArgsConstructor
 public abstract class Product {
-    private final Long id;
+    private Long id;
     private final String name;
     private final BigDecimal price;
+    @EqualsAndHashCode.Exclude
     private int availableQuantity;
+
+    public Product(String name, BigDecimal price, int availableQuantity) {
+        validate(name, price, availableQuantity);
+        this.name = name;
+        this.price = price;
+        this.availableQuantity = availableQuantity;
+    }
+
+    public void assignId(Long id) {
+        if (this.id != null) {
+            throw new IllegalArgumentException("Product with this ID already exist");
+        }
+        this.id = id;
+    }
+
+    private void validate(String name, BigDecimal price, int availableQuantity) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Name cannot be null or blank");
+        }
+        if (price == null || price.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Price cannot be null or negative");
+        }
+        if (availableQuantity < 0) {
+            throw new IllegalArgumentException("Quantity cannot be negative");
+        }
+    }
 
     public abstract BigDecimal finalPrice();
 }
