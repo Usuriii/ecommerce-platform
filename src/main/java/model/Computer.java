@@ -1,5 +1,6 @@
 package model;
 
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import model.enums.ComputerStorage;
 import model.enums.GraphicsCard;
@@ -7,7 +8,9 @@ import model.enums.ComputerProcessor;
 import model.enums.Ram;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
+@EqualsAndHashCode(callSuper = true)
 @Getter
 public class Computer extends Product {
     private final ComputerProcessor processor;
@@ -15,12 +18,18 @@ public class Computer extends Product {
     private final GraphicsCard graphicsCard;
     private final ComputerStorage storage;
 
-    public Computer(Long id, String name, BigDecimal price, int availableQuantity, ComputerProcessor processor, Ram ram, GraphicsCard graphicsCard, ComputerStorage storage) {
-        super(id, name, price, availableQuantity);
-        this.processor = processor;
-        this.ram = ram;
-        this.graphicsCard = graphicsCard;
-        this.storage = storage;
+    public Computer(String name, BigDecimal price, int availableQuantity, ComputerProcessor processor, Ram ram, GraphicsCard graphicsCard, ComputerStorage storage) {
+        super(name, price, availableQuantity);
+        this.processor = Objects.requireNonNull(processor, "Processor cannot be null");
+        this.ram = Objects.requireNonNull(ram, "Ram cannot be null");
+        this.graphicsCard = Objects.requireNonNull(graphicsCard, "Graphics card cannot be null");
+        this.storage = Objects.requireNonNull(storage, "Storage cannot be null");
+    }
+
+    public Computer withConfiguration(ComputerProcessor processor, Ram ram, GraphicsCard graphicsCard, ComputerStorage computerStorage) {
+        Computer configuredComputer = new Computer(getName(), getPrice(), getAvailableQuantity(), processor, ram, graphicsCard, computerStorage);
+        configuredComputer.assignId(getId());
+        return configuredComputer;
     }
 
     @Override

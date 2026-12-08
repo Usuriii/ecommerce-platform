@@ -1,5 +1,6 @@
 package model;
 
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import model.enums.PhoneAccessory;
 import model.enums.PhoneColor;
@@ -8,7 +9,9 @@ import model.enums.PhoneStorage;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
+@EqualsAndHashCode(callSuper = true)
 @Getter
 public class Smartphone extends Product {
     private final PhoneColor color;
@@ -19,11 +22,17 @@ public class Smartphone extends Product {
         return List.copyOf(accessories);
     }
 
-    public Smartphone(Long id, String name, BigDecimal price, int availableQuantity, PhoneColor color, PhoneStorage storage, List<PhoneAccessory> accessories) {
-        super(id, name, price, availableQuantity);
-        this.color = color;
-        this.storage = storage;
-        this.accessories = new ArrayList<>(accessories);
+    public Smartphone(String name, BigDecimal price, int availableQuantity, PhoneColor color, PhoneStorage storage, List<PhoneAccessory> accessories) {
+        super(name, price, availableQuantity);
+        this.color = Objects.requireNonNull(color, "Color cannot be null");
+        this.storage = Objects.requireNonNull(storage, "Storage cannot be null");
+        this.accessories = new ArrayList<>(Objects.requireNonNull(accessories, "Accessories cannot be null"));
+    }
+
+    public Smartphone withConfiguration(PhoneColor phoneColor, PhoneStorage phoneStorage, List<PhoneAccessory> phoneAccessories) {
+        Smartphone configuredSmartphone = new Smartphone(getName(), getPrice(), getAvailableQuantity(), phoneColor, phoneStorage, phoneAccessories);
+        configuredSmartphone.assignId(getId());
+        return configuredSmartphone;
     }
 
     @Override
