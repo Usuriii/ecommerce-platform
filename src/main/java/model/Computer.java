@@ -2,6 +2,7 @@ package model;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.ToString;
 import model.enums.ComputerStorage;
 import model.enums.GraphicsCard;
 import model.enums.ComputerProcessor;
@@ -12,6 +13,7 @@ import java.util.Objects;
 
 @EqualsAndHashCode(callSuper = true)
 @Getter
+@ToString
 public class Computer extends Product {
     private final ComputerProcessor processor;
     private final Ram ram;

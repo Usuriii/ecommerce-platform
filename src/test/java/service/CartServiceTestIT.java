@@ -2,34 +2,35 @@ package service;
 
 import exception.NoAvailableQuantityException;
 import exception.ProductNotFoundException;
-import model.Cart;
-import model.CartItem;
-import model.Electronics;
-import model.Product;
+import model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import repository.OrderRepository;
 import repository.ProductRepository;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class CartServiceTestIT {
     private Cart cart;
-    private ProductRepository repository;
+    private ProductRepository productRepository;
+    private OrderRepository orderRepository;
     private CartService service;
     private Product product;
+    private Customer customer;
 
     @BeforeEach
     void setUp() {
         cart = new Cart();
-        repository = new ProductRepository();
-        service = new CartService(cart, repository);
+        productRepository = new ProductRepository();
+        orderRepository = new OrderRepository();
+        service = new CartService(cart, productRepository, orderRepository);
         product = new Electronics("Mouse", BigDecimal.valueOf(100), 5);
+        customer = new Customer("Jan", "Kowalski", "jankow@o2.pl", "ul.Gdzies 1, 00-000");
 
-        repository.add(product);
+        productRepository.add(product);
     }
 
     @Test
@@ -84,21 +85,75 @@ public class CartServiceTestIT {
 
     @Test
     void shouldThrowExceptionWhenPlacingEmptyOrder() {
-        assertThatThrownBy(() -> service.placeOrder())
+        assertThatThrownBy(() -> service.placeOrder(customer))
                 .isInstanceOf(IllegalStateException.class);
     }
 
     @Test
-    void shouldReturnItemAndClearCartWhenOrderIsPlaced() {
+    void shouldThrowExceptionWhenPlacingOrderWithEmptyCart() {
+        assertThatThrownBy(() -> service.placeOrder(customer))
+                .isInstanceOf(IllegalStateException.class);
+
+        assertThat(orderRepository.findAll())
+                .isEmpty();
+    }
+
+    @Test
+    void shouldThrowExceptionAndKeepCartWhenCustomerIsNull() {
+        service.add(product, 2);
+
+        assertThatThrownBy(() -> service.placeOrder(null))
+                .isInstanceOf(IllegalArgumentException.class);
+
+        assertThat(service.getCartItems())
+                .hasSize(1);
+
+        assertThat(orderRepository.findAll())
+                .isEmpty();
+    }
+
+    @Test
+    void shouldCreateOrderAndClearCartWhenOrderIsPlaced() {
         service.add(product, 3);
 
-        List<CartItem> order = service.placeOrder();
+        Order order = service.placeOrder(customer);
 
-        assertThat(order)
+        assertThat(order.getItems())
                 .hasSize(1);
-        assertThat(order.get(0).getQuantity())
+
+        assertThat(order.getItems().get(0).getQuantity())
                 .isEqualTo(3);
+
         assertThat(service.getCartItems())
                 .isEmpty();
+    }
+
+    @Test
+    void shouldSaveOrderInRepositoryWithAssignedId() {
+        service.add(product, 3);
+
+        Order order = service.placeOrder(customer);
+
+        assertThat(order.getId())
+                .isNotNull();
+
+        assertThat(orderRepository.findById(order.getId()))
+                .contains(order);
+    }
+
+    @Test
+    void shouldSumTotalPriceForSeveralProducts() {
+        Product keyboard = new Electronics("Keyboard", BigDecimal.valueOf(500), 4);
+        productRepository.add(keyboard);
+        service.add(product, 2);
+        service.add(keyboard, 1);
+
+        Order order = service.placeOrder(customer);
+
+        assertThat(order.getItems())
+                .hasSize(2);
+
+        assertThat(order.getTotalPrice())
+                .isEqualByComparingTo("700");
     }
 }
