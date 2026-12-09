@@ -1,5 +1,6 @@
 package model;
 
+import exception.NoAvailableQuantityException;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 
@@ -38,6 +39,16 @@ public abstract class Product {
         if (availableQuantity < 0) {
             throw new IllegalArgumentException("Quantity cannot be negative");
         }
+    }
+
+    public void decreaseStock(int quantity) {
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Requested quantity cannot be negative or zero");
+        }
+        if (quantity > availableQuantity) {
+            throw new NoAvailableQuantityException(name, availableQuantity, quantity);
+        }
+        availableQuantity -= quantity;
     }
 
     public abstract BigDecimal finalPrice();

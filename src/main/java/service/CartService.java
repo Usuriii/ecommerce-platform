@@ -3,9 +3,8 @@ package service;
 import exception.NoAvailableQuantityException;
 import exception.ProductNotFoundException;
 import lombok.RequiredArgsConstructor;
-import model.Cart;
-import model.CartItem;
-import model.Product;
+import model.*;
+import repository.OrderRepository;
 import repository.ProductRepository;
 
 import java.math.BigDecimal;
@@ -14,7 +13,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CartService {
     private final Cart cart;
-    private final ProductRepository repository;
+    private final ProductRepository productRepository;
+    private final OrderRepository orderRepository;
 
     public void add(Product product, int quantity) {
         if (product == null) {
@@ -41,7 +41,10 @@ public class CartService {
         cart.remove(product);
     }
 
-    public List<CartItem> placeOrder() {
+    public Order placeOrder(Customer customer) {
+        if (customer == null) {
+            throw new IllegalArgumentException("Customer cannot be null");
+        }
         if (cart.getItems().isEmpty()) {
             throw new IllegalStateException("Cart is empty");
         }
@@ -51,16 +54,17 @@ public class CartService {
                 .distinct()
                 .forEach(id -> validateStock(id, cart.getQuantityByProductId(id)));
 
-        List<CartItem> items = cart.getItems();
+        Order order = new Order(customer, cart.getItems(), cart.getTotalPrice());
+        orderRepository.add(order);
         cart.clear();
-        return items;
+        return order;
     }
 
     private void validateStock(Long productId, int requestedTotal) {
-        Product catalogProduct = repository.findById(productId)
+        Product catalogProduct = productRepository.findById(productId)
                 .orElseThrow(() -> new ProductNotFoundException(productId));
 
-        if ((requestedTotal) > catalogProduct.getAvailableQuantity()) {
+        if (requestedTotal > catalogProduct.getAvailableQuantity()) {
             throw new NoAvailableQuantityException(catalogProduct.getName(), catalogProduct.getAvailableQuantity(), requestedTotal);
         }
     }

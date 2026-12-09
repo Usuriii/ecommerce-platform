@@ -2,6 +2,7 @@ package model;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.ToString;
 import model.enums.PhoneAccessory;
 import model.enums.PhoneColor;
 import model.enums.PhoneStorage;
@@ -13,6 +14,7 @@ import java.util.Objects;
 
 @EqualsAndHashCode(callSuper = true)
 @Getter
+@ToString
 public class Smartphone extends Product {
     private final PhoneColor color;
     private final PhoneStorage storage;
