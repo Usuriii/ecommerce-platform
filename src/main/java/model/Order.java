@@ -52,7 +52,7 @@ public class Order {
 
     public void markAsCompleted() {
         if (status != OrderStatus.PROCESSING) {
-            throw new IllegalArgumentException("Order status can only change from PROCESSING to COMPLETED");
+            throw new IllegalStateException("Order status can only change from PROCESSING to COMPLETED");
         }
         status = OrderStatus.COMPLETED;
     }
