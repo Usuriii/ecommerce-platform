@@ -3,22 +3,24 @@ package model;
 import exception.NoAvailableQuantityException;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.ToString;
 
 import java.math.BigDecimal;
 
 @EqualsAndHashCode()
 @Getter
+@ToString
 public abstract class Product {
     private Long id;
     private final String name;
-    private final BigDecimal price;
+    private final BigDecimal basePrice;
     @EqualsAndHashCode.Exclude
     private int availableQuantity;
 
-    public Product(String name, BigDecimal price, int availableQuantity) {
-        validate(name, price, availableQuantity);
+    public Product(String name, BigDecimal basePrice, int availableQuantity) {
+        validate(name, basePrice, availableQuantity);
         this.name = name;
-        this.price = price;
+        this.basePrice = basePrice;
         this.availableQuantity = availableQuantity;
     }
 

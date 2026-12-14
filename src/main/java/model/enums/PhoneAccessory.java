@@ -16,4 +16,9 @@ public enum PhoneAccessory {
 
     private final String description;
     private final BigDecimal price;
+
+    @Override
+    public String toString() {
+        return description + " - price: " + price + " PLN";
+    }
 }

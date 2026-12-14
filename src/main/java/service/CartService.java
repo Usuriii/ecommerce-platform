@@ -39,6 +39,10 @@ public class CartService {
         cart.remove(product);
     }
 
+    public void clear() {
+        cart.clear();
+    }
+
     public Order placeOrder(Customer customer) {
         if (customer == null) {
             throw new IllegalArgumentException("Customer cannot be null");

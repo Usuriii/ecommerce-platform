@@ -14,7 +14,7 @@ import java.util.Objects;
 
 @EqualsAndHashCode(callSuper = true)
 @Getter
-@ToString
+@ToString(callSuper = true)
 public class Smartphone extends Product {
     private final PhoneColor color;
     private final PhoneStorage storage;
@@ -32,14 +32,14 @@ public class Smartphone extends Product {
     }
 
     public Smartphone withConfiguration(PhoneColor phoneColor, PhoneStorage phoneStorage, List<PhoneAccessory> phoneAccessories) {
-        Smartphone configuredSmartphone = new Smartphone(getName(), getPrice(), getAvailableQuantity(), phoneColor, phoneStorage, phoneAccessories);
+        Smartphone configuredSmartphone = new Smartphone(getName(), getBasePrice(), getAvailableQuantity(), phoneColor, phoneStorage, phoneAccessories);
         configuredSmartphone.assignId(getId());
         return configuredSmartphone;
     }
 
     @Override
     public BigDecimal finalPrice() {
-        return getPrice()
+        return getBasePrice()
                 .add(color.getAdditionalPrice())
                 .add(storage.getAdditionalPrice())
                 .add(accessories.stream()
