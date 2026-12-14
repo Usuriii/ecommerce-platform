@@ -13,7 +13,7 @@ import java.util.Objects;
 
 @EqualsAndHashCode(callSuper = true)
 @Getter
-@ToString
+@ToString(callSuper = true)
 public class Computer extends Product {
     private final ComputerProcessor processor;
     private final Ram ram;
@@ -29,14 +29,14 @@ public class Computer extends Product {
     }
 
     public Computer withConfiguration(ComputerProcessor processor, Ram ram, GraphicsCard graphicsCard, ComputerStorage computerStorage) {
-        Computer configuredComputer = new Computer(getName(), getPrice(), getAvailableQuantity(), processor, ram, graphicsCard, computerStorage);
+        Computer configuredComputer = new Computer(getName(), getBasePrice(), getAvailableQuantity(), processor, ram, graphicsCard, computerStorage);
         configuredComputer.assignId(getId());
         return configuredComputer;
     }
 
     @Override
     public BigDecimal finalPrice() {
-        return getPrice()
+        return getBasePrice()
                 .add(processor.getAdditionalPrice())
                 .add(ram.getAdditionalPrice())
                 .add(graphicsCard.getAdditionalPrice())

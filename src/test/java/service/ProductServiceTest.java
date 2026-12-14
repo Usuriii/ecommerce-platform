@@ -106,7 +106,7 @@ public class ProductServiceTest {
         Product product = new Product("Test", BigDecimal.valueOf(10), 2) {
             @Override
             public BigDecimal finalPrice() {
-                return getPrice();
+                return getBasePrice();
             }
         };
 

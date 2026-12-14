@@ -18,4 +18,9 @@ public enum ComputerStorage {
 
     private final String description;
     private final BigDecimal additionalPrice;
+
+    @Override
+    public String toString() {
+        return description + " - additional price: " + additionalPrice + " PLN";
+    }
 }
