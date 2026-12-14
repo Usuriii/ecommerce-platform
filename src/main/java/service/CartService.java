@@ -1,11 +1,9 @@
 package service;
 
 import exception.NoAvailableQuantityException;
-import exception.ProductNotFoundException;
 import lombok.RequiredArgsConstructor;
 import model.*;
 import repository.OrderRepository;
-import repository.ProductRepository;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -13,7 +11,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CartService {
     private final Cart cart;
-    private final ProductRepository productRepository;
+    private final ProductService productService;
     private final OrderRepository orderRepository;
 
     public void add(Product product, int quantity) {
@@ -61,8 +59,7 @@ public class CartService {
     }
 
     private void validateStock(Long productId, int requestedTotal) {
-        Product catalogProduct = productRepository.findById(productId)
-                .orElseThrow(() -> new ProductNotFoundException(productId));
+        Product catalogProduct = productService.getProductById(productId);
 
         if (requestedTotal > catalogProduct.getAvailableQuantity()) {
             throw new NoAvailableQuantityException(catalogProduct.getName(), catalogProduct.getAvailableQuantity(), requestedTotal);
