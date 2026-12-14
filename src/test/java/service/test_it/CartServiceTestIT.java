@@ -1,12 +1,13 @@
-package service;
+package service.test_it;
 
 import exception.NoAvailableQuantityException;
 import exception.ProductNotFoundException;
 import model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import repository.OrderRepository;
-import repository.ProductRepository;
+import repository.*;
+import service.CartService;
+import service.ProductService;
 
 import java.math.BigDecimal;
 
@@ -15,7 +16,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class CartServiceTestIT {
     private Cart cart;
-    private ProductRepository productRepository;
+    private IdGenerator idGenerator;
+    private ProductService productService;
+    private ComputerRepository computerRepository;
+    private SmartphoneRepository smartphoneRepository;
+    private ElectronicsRepository electronicsRepository;
     private OrderRepository orderRepository;
     private CartService service;
     private Product product;
@@ -24,13 +29,17 @@ public class CartServiceTestIT {
     @BeforeEach
     void setUp() {
         cart = new Cart();
-        productRepository = new ProductRepository();
+        idGenerator = new IdGenerator();
+        computerRepository = new ComputerRepository(idGenerator);
+        smartphoneRepository = new SmartphoneRepository(idGenerator);
+        electronicsRepository = new ElectronicsRepository(idGenerator);
+        productService = ProductService.initialize(computerRepository, smartphoneRepository, electronicsRepository);
         orderRepository = new OrderRepository();
-        service = new CartService(cart, productRepository, orderRepository);
+        service = new CartService(cart, productService, orderRepository);
         product = new Electronics("Mouse", BigDecimal.valueOf(100), 5);
         customer = new Customer("Jan", "Kowalski", "jankow@o2.pl", "ul.Gdzies 1, 00-000");
 
-        productRepository.add(product);
+        productService.addProduct(product);
     }
 
     @Test
@@ -144,7 +153,7 @@ public class CartServiceTestIT {
     @Test
     void shouldSumTotalPriceForSeveralProducts() {
         Product keyboard = new Electronics("Keyboard", BigDecimal.valueOf(500), 4);
-        productRepository.add(keyboard);
+        productService.addProduct(keyboard);
         service.add(product, 2);
         service.add(keyboard, 1);
 

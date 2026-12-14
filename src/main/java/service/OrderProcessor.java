@@ -1,19 +1,17 @@
 package service;
 
 import exception.NoAvailableQuantityException;
-import exception.ProductNotFoundException;
 import lombok.RequiredArgsConstructor;
 import model.CartItem;
 import model.Order;
 import model.Product;
-import repository.ProductRepository;
 
 import java.util.Map;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 public class OrderProcessor {
-    private final ProductRepository productRepository;
+    private final ProductService productService;
     private final InvoiceGenerator invoiceGenerator;
 
     public String processOrder(Order order) {
@@ -34,8 +32,7 @@ public class OrderProcessor {
     }
 
     private Product findProduct(Long productId) {
-        return productRepository.findById(productId)
-                .orElseThrow(() -> new ProductNotFoundException(productId));
+        return productService.getProductById(productId);
     }
 
     private void checkAvailable(Long productId, int requestedQuantity) {
