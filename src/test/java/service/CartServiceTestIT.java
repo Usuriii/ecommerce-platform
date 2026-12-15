@@ -1,4 +1,4 @@
-package service.test_it;
+package service;
 
 import exception.NoAvailableQuantityException;
 import exception.ProductNotFoundException;
@@ -6,8 +6,6 @@ import model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import repository.*;
-import service.CartService;
-import service.ProductService;
 
 import java.math.BigDecimal;
 

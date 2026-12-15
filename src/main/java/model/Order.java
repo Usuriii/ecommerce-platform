@@ -5,6 +5,7 @@ import lombok.ToString;
 import model.enums.OrderStatus;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Getter
@@ -15,6 +16,7 @@ public class Order {
     private final List<CartItem> items;
     private final BigDecimal totalPrice;
     private OrderStatus status;
+    private final LocalDateTime createdAt;
 
     public Order(Customer customer, List<CartItem> items, BigDecimal totalPrice) {
         if (customer == null) {
@@ -27,6 +29,7 @@ public class Order {
         this.items = List.copyOf(items);
         this.totalPrice = totalPrice;
         this.status = OrderStatus.NEW;
+        this.createdAt = LocalDateTime.now();
     }
 
     public void assignId(Long id) {
