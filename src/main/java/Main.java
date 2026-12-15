@@ -8,18 +8,16 @@ import service.OrderProcessor;
 import service.ProductService;
 
 import java.math.BigDecimal;
-import java.time.Clock;
 import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        Clock clock = Clock.systemDefaultZone();
         IdGenerator idGenerator = new IdGenerator();
         ComputerRepository computerRepository = new ComputerRepository(idGenerator);
         SmartphoneRepository smartphoneRepository = new SmartphoneRepository(idGenerator);
         ElectronicsRepository electronicsRepository = new ElectronicsRepository(idGenerator);
         ProductService productService = ProductService.initialize(computerRepository, smartphoneRepository, electronicsRepository);
-        InvoiceGenerator invoiceGenerator = new InvoiceGenerator(clock);
+        InvoiceGenerator invoiceGenerator = new InvoiceGenerator();
         OrderProcessor orderProcessor = new OrderProcessor(productService, invoiceGenerator);
         OrderRepository orderRepository = new OrderRepository();
         Cart cart = new Cart();

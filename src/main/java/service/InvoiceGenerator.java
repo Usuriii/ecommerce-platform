@@ -7,8 +7,8 @@ import model.Order;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.time.Clock;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 @RequiredArgsConstructor
@@ -17,8 +17,7 @@ public class InvoiceGenerator {
     private static final String LINE = "-".repeat(60);
     private static final String ITEM_FORMAT = "%-24.24s %5d %14s %14s%n";
     private static final String HEADER_FORMAT = "%-24s %5s %14s %14s%n";
-
-    private final Clock clock;
+    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyy HH:mm");
 
     public String generate(Order order) {
         if (order == null) {
@@ -28,12 +27,12 @@ public class InvoiceGenerator {
             throw new IllegalArgumentException("Order must be saved (have an ID) before an invoice is generated");
         }
 
-        LocalDate today = LocalDate.now(clock);
+        LocalDateTime createdAt = order.getCreatedAt();
         Customer customer = order.getCustomer();
         StringBuilder invoice = new StringBuilder();
 
-        invoice.append("INVOICE FV/").append(order.getId()).append('/').append(today.getYear()).append('\n');
-        invoice.append("Issue date: ").append(today).append("\n\n");
+        invoice.append("INVOICE FV/").append(order.getId()).append('/').append(createdAt.getYear()).append('\n');
+        invoice.append("Issue date: ").append(createdAt.format(DATE_FORMAT)).append("\n\n");
 
         invoice.append("SELLER:\n");
         invoice.append("Example Electronics Ltd.\n");
