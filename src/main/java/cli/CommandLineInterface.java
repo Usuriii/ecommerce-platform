@@ -67,7 +67,12 @@ public class CommandLineInterface {
     }
 
     private void displayProducts() {
-        productService.getAllProducts().forEach(System.out::println);
+        productService.getAllProducts().forEach(
+                product -> {
+                    System.out.println("[ID " + product.getId() + "] " + product);
+                    System.out.println("Summary price: " + product.finalPrice() + " PLN");
+                }
+        );
     }
 
     private void addProductToCart() {

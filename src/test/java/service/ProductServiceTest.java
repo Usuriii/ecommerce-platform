@@ -46,7 +46,6 @@ public class ProductServiceTest {
 
         computer = new Computer(
                 "Gaming PC",
-                BigDecimal.valueOf(4000),
                 1,
                 ComputerProcessor.INTEL_CORE_I3,
                 Ram.GB_8,
@@ -55,8 +54,7 @@ public class ProductServiceTest {
         );
 
         smartphone = new Smartphone(
-                "Samsung Galaxy",
-                BigDecimal.valueOf(3000),
+                PhoneModel.IPHONE_15,
                 10,
                 PhoneColor.BLACK,
                 PhoneStorage.GB_128,
@@ -104,10 +102,11 @@ public class ProductServiceTest {
 
     @Test
     void shouldThrowExceptionWhenAddingUnsupportedProductType() {
-        Product product = new Product("Test", BigDecimal.valueOf(10), 2) {
+        Product product = new Product("Test", 2) {
+
             @Override
             public BigDecimal finalPrice() {
-                return getBasePrice();
+                return null;
             }
         };
 

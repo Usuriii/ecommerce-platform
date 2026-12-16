@@ -5,11 +5,11 @@ import exception.ProductNotFoundException;
 import model.Smartphone;
 import model.enums.PhoneAccessory;
 import model.enums.PhoneColor;
+import model.enums.PhoneModel;
 import model.enums.PhoneStorage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -24,8 +24,7 @@ public class SmartphoneRepositoryTest {
         smartphoneRepository = new SmartphoneRepository(new IdGenerator());
 
         smartphone = new Smartphone(
-                "Samsung Galaxy",
-                BigDecimal.valueOf(3000),
+                PhoneModel.SAMSUNG_GALAXY_S26,
                 10,
                 PhoneColor.BLACK,
                 PhoneStorage.GB_128,
@@ -36,8 +35,7 @@ public class SmartphoneRepositoryTest {
     @Test
     void shouldAssignIdWhenSmartphoneIsAdded() {
         Smartphone secondSmartphone = new Smartphone(
-                "iPhone",
-                BigDecimal.valueOf(5000),
+                PhoneModel.IPHONE_15,
                 5,
                 PhoneColor.WHITE,
                 PhoneStorage.GB_256,
@@ -69,8 +67,7 @@ public class SmartphoneRepositoryTest {
         smartphoneRepository.add(smartphone);
 
         Smartphone updatedSmartphone = new Smartphone(
-                "Samsung Galaxy Ultra",
-                BigDecimal.valueOf(6000),
+                PhoneModel.SAMSUNG_GALAXY_S26,
                 15,
                 PhoneColor.GOLD,
                 PhoneStorage.GB_512,
@@ -127,8 +124,7 @@ public class SmartphoneRepositoryTest {
     @Test
     void shouldReturnAllSmartphones() {
         Smartphone secondSmartphone = new Smartphone(
-                "iPhone",
-                BigDecimal.valueOf(5000),
+                PhoneModel.IPHONE_15,
                 5,
                 PhoneColor.WHITE,
                 PhoneStorage.GB_256,

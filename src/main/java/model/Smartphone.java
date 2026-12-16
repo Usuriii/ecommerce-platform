@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.ToString;
 import model.enums.PhoneAccessory;
 import model.enums.PhoneColor;
+import model.enums.PhoneModel;
 import model.enums.PhoneStorage;
 
 import java.math.BigDecimal;
@@ -16,6 +17,7 @@ import java.util.Objects;
 @Getter
 @ToString(callSuper = true)
 public class Smartphone extends Product {
+    private final PhoneModel model;
     private final PhoneColor color;
     private final PhoneStorage storage;
     private final List<PhoneAccessory> accessories;
@@ -24,22 +26,25 @@ public class Smartphone extends Product {
         return List.copyOf(accessories);
     }
 
-    public Smartphone(String name, BigDecimal price, int availableQuantity, PhoneColor color, PhoneStorage storage, List<PhoneAccessory> accessories) {
-        super(name, price, availableQuantity);
+    public Smartphone(PhoneModel model, int availableQuantity, PhoneColor color, PhoneStorage storage, List<PhoneAccessory> accessories) {
+        super(Objects.requireNonNull(model.getDescription(), "Model cannot be null"), availableQuantity);
+        this.model = model;
         this.color = Objects.requireNonNull(color, "Color cannot be null");
         this.storage = Objects.requireNonNull(storage, "Storage cannot be null");
         this.accessories = new ArrayList<>(Objects.requireNonNull(accessories, "Accessories cannot be null"));
     }
 
     public Smartphone withConfiguration(PhoneColor phoneColor, PhoneStorage phoneStorage, List<PhoneAccessory> phoneAccessories) {
-        Smartphone configuredSmartphone = new Smartphone(getName(), getBasePrice(), getAvailableQuantity(), phoneColor, phoneStorage, phoneAccessories);
+        Smartphone configuredSmartphone = new Smartphone(this.model, getAvailableQuantity(), phoneColor, phoneStorage, phoneAccessories);
         configuredSmartphone.assignId(getId());
         return configuredSmartphone;
     }
 
     @Override
     public BigDecimal finalPrice() {
-        return getBasePrice()
+        BigDecimal price = BigDecimal.ZERO;
+        return price
+                .add(model.getPrice())
                 .add(color.getAdditionalPrice())
                 .add(storage.getAdditionalPrice())
                 .add(accessories.stream()

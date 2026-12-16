@@ -24,14 +24,20 @@ public class Main {
         CartService cartService = new CartService(cart, productService, orderRepository);
 
         Electronics mouse = new Electronics("Mouse", BigDecimal.valueOf(100), 5);
-        Computer baseComp = new Computer("Basic PC", BigDecimal.valueOf(3000), 10, ComputerProcessor.INTEL_CORE_I3,
+        Computer baseComp = new Computer("Basic PC", 10, ComputerProcessor.INTEL_CORE_I3,
                 Ram.GB_8, GraphicsCard.NVIDIA_RTX_4060, ComputerStorage.HDD_512GB);
-        Smartphone baseSmartphone = new Smartphone("Iphone", BigDecimal.valueOf(4000), 12, PhoneColor.BLACK,
+        Smartphone baseSmartphone = new Smartphone(PhoneModel.IPHONE_15, 12, PhoneColor.BLACK,
                 PhoneStorage.GB_64, List.of());
+        Computer computer = new Computer("Gaming PC", 3, ComputerProcessor.AMD_RYZEN_9, Ram.GB_64,
+                GraphicsCard.NVIDIA_RTX_5090, ComputerStorage.SSD_4TB);
+        Smartphone smartphone = new Smartphone(PhoneModel.IPHONE_18, 3, PhoneColor.GOLD, PhoneStorage.GB_256,
+                List.of(PhoneAccessory.POWERBANK_10000MAH, PhoneAccessory.CHARGER_45W, PhoneAccessory.TEMPERED_GLASS));
 
         productService.addProduct(mouse);
         productService.addProduct(baseComp);
         productService.addProduct(baseSmartphone);
+        productService.addProduct(computer);
+        productService.addProduct(smartphone);
 
         CommandLineInterface cli = new CommandLineInterface(productService, cartService, orderProcessor);
         cli.start();

@@ -10,7 +10,6 @@ import model.enums.Ram;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.math.BigDecimal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
@@ -24,7 +23,6 @@ public class ComputerRepositoryTest {
         computerRepository = new ComputerRepository(new IdGenerator());
         computer = new Computer(
                 "Gaming PC",
-                BigDecimal.valueOf(3000),
                 5,
                 ComputerProcessor.INTEL_CORE_I3,
                 Ram.GB_8,
@@ -37,7 +35,6 @@ public class ComputerRepositoryTest {
     void shouldAssignIdWhenComputerIsAdded() {
         Computer secondComputer = new Computer(
                 "SECOND PC",
-                BigDecimal.valueOf(2000),
                 3,
                 ComputerProcessor.INTEL_CORE_I3,
                 Ram.GB_16,
@@ -71,7 +68,6 @@ public class ComputerRepositoryTest {
 
         Computer updatedComputer = new Computer(
                 "Gaming PC",
-                BigDecimal.valueOf(5000),
                 5,
                 ComputerProcessor.INTEL_CORE_I3,
                 Ram.GB_8,
@@ -122,7 +118,6 @@ public class ComputerRepositoryTest {
     void shouldReturnAllComputers() {
         Computer secondComputer = new Computer(
                 "SECOND PC",
-                BigDecimal.valueOf(2000),
                 3,
                 ComputerProcessor.INTEL_CORE_I3,
                 Ram.GB_16,

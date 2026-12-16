@@ -6,7 +6,6 @@ import model.enums.GraphicsCard;
 import model.enums.Ram;
 import org.junit.jupiter.api.Test;
 
-import java.math.BigDecimal;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
@@ -16,7 +15,6 @@ public class ComputerTest {
     @Test
     void shouldCalculateBasePrice() {
         Computer computer = new Computer("GamingPC",
-                BigDecimal.valueOf(2000),
                 2,
                 ComputerProcessor.INTEL_CORE_I3,
                 Ram.GB_8,
@@ -24,13 +22,12 @@ public class ComputerTest {
                 ComputerStorage.HDD_512GB);
 
         assertThat(computer.finalPrice())
-                .isEqualByComparingTo("2000");
+                .isEqualByComparingTo("3677");
     }
 
     @Test
     void shouldCalculatePriceWithAdditionalComponents() {
         Computer computer = new Computer("GamingPC",
-                BigDecimal.valueOf(2000),
                 2,
                 ComputerProcessor.AMD_RYZEN_7,
                 Ram.GB_32,
@@ -38,13 +35,12 @@ public class ComputerTest {
                 ComputerStorage.HDD_512GB);
 
         assertThat(computer.finalPrice())
-                .isEqualByComparingTo("6759");
+                .isEqualByComparingTo("6688");
     }
 
     @Test
     void shouldCreateNewComputerWithConfiguration() {
         Computer original = new Computer("GamingPC",
-                BigDecimal.valueOf(2000),
                 2,
                 ComputerProcessor.INTEL_CORE_I3,
                 Ram.GB_8,
@@ -65,7 +61,6 @@ public class ComputerTest {
     @Test
     void shouldNotModifyOriginalComputerConfiguration() {
         Computer original = new Computer("GamingPC",
-                BigDecimal.valueOf(2000),
                 2,
                 ComputerProcessor.INTEL_CORE_I3,
                 Ram.GB_8,
@@ -85,7 +80,6 @@ public class ComputerTest {
     @Test
     void shouldThrowExceptionWhenComponentIsNull() {
         assertThatThrownBy(() -> new Computer("GamingPC",
-                BigDecimal.valueOf(2000),
                 2,
                 ComputerProcessor.INTEL_CORE_I3,
                 null,

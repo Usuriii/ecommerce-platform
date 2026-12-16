@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 @RequiredArgsConstructor
 public enum PhoneColor {
     BLACK("Czarny", BigDecimal.ZERO),
-    WHITE("Biały", BigDecimal.ZERO),
+    WHITE("Biały", new BigDecimal("70")),
     RED("Czerwony", new BigDecimal("50")),
     SILVER("Srebrny", BigDecimal.ZERO),
     GREEN("Zielony", new BigDecimal("50")),

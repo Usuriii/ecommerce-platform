@@ -20,8 +20,8 @@ public class Computer extends Product {
     private final GraphicsCard graphicsCard;
     private final ComputerStorage storage;
 
-    public Computer(String name, BigDecimal price, int availableQuantity, ComputerProcessor processor, Ram ram, GraphicsCard graphicsCard, ComputerStorage storage) {
-        super(name, price, availableQuantity);
+    public Computer(String name, int availableQuantity, ComputerProcessor processor, Ram ram, GraphicsCard graphicsCard, ComputerStorage storage) {
+        super(name, availableQuantity);
         this.processor = Objects.requireNonNull(processor, "Processor cannot be null");
         this.ram = Objects.requireNonNull(ram, "Ram cannot be null");
         this.graphicsCard = Objects.requireNonNull(graphicsCard, "Graphics card cannot be null");
@@ -29,17 +29,18 @@ public class Computer extends Product {
     }
 
     public Computer withConfiguration(ComputerProcessor processor, Ram ram, GraphicsCard graphicsCard, ComputerStorage computerStorage) {
-        Computer configuredComputer = new Computer(getName(), getBasePrice(), getAvailableQuantity(), processor, ram, graphicsCard, computerStorage);
+        Computer configuredComputer = new Computer(getName(), getAvailableQuantity(), processor, ram, graphicsCard, computerStorage);
         configuredComputer.assignId(getId());
         return configuredComputer;
     }
 
     @Override
     public BigDecimal finalPrice() {
-        return getBasePrice()
-                .add(processor.getAdditionalPrice())
-                .add(ram.getAdditionalPrice())
-                .add(graphicsCard.getAdditionalPrice())
-                .add(storage.getAdditionalPrice());
+        BigDecimal price = BigDecimal.ZERO;
+        return price
+                .add(processor.getPrice())
+                .add(ram.getPrice())
+                .add(graphicsCard.getPrice())
+                .add(storage.getPrice());
     }
 }
