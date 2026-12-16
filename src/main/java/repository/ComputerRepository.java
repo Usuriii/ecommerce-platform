@@ -1,5 +1,6 @@
 package repository;
 
+import exception.IdAlreadyAssignedException;
 import exception.ProductNotFoundException;
 import lombok.RequiredArgsConstructor;
 import model.Computer;
@@ -17,7 +18,7 @@ public class ComputerRepository implements Repository<Computer> {
     @Override
     public void add(Computer product) {
         if (product.getId() != null) {
-            throw new IllegalArgumentException("Product already has an ID");
+            throw new IdAlreadyAssignedException(product.getName(), product.getId());
         }
         product.assignId(idGenerator.generateId());
         computerCatalog.put(product.getId(), product);

@@ -10,6 +10,7 @@ import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import java.util.Objects;
 
 @RequiredArgsConstructor
 public class InvoiceGenerator {
@@ -17,12 +18,11 @@ public class InvoiceGenerator {
     private static final String LINE = "-".repeat(60);
     private static final String ITEM_FORMAT = "%-24.24s %5d %14s %14s%n";
     private static final String HEADER_FORMAT = "%-24s %5s %14s %14s%n";
-    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyy HH:mm");
+    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
 
     public String generate(Order order) {
-        if (order == null) {
-            throw new IllegalArgumentException("Order cannot be null");
-        }
+        Objects.requireNonNull(order, "Order cannot be null");
+
         if (order.getId() == null) {
             throw new IllegalArgumentException("Order must be saved (have an ID) before an invoice is generated");
         }

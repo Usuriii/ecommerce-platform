@@ -1,5 +1,6 @@
 package service;
 
+import exception.EmptyCartException;
 import exception.NoAvailableQuantityException;
 import lombok.RequiredArgsConstructor;
 import model.*;
@@ -7,6 +8,7 @@ import repository.OrderRepository;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Objects;
 
 @RequiredArgsConstructor
 public class CartService {
@@ -15,9 +17,8 @@ public class CartService {
     private final OrderRepository orderRepository;
 
     public void add(Product product, int quantity) {
-        if (product == null) {
-            throw new IllegalArgumentException("Product cannot be null");
-        }
+        Objects.requireNonNull(product, "Product cannot be null");
+
         if (quantity <= 0) {
             throw new IllegalArgumentException("Quantity cannot be negative or zero");
         }
@@ -44,11 +45,10 @@ public class CartService {
     }
 
     public Order placeOrder(Customer customer) {
-        if (customer == null) {
-            throw new IllegalArgumentException("Customer cannot be null");
-        }
+        Objects.requireNonNull(customer, "Customer cannot be null");
+
         if (cart.getItems().isEmpty()) {
-            throw new IllegalStateException("Cart is empty");
+            throw new EmptyCartException();
         }
 
         cart.getItems().stream()

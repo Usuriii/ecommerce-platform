@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.ToString;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 @Getter
 @ToString
@@ -15,9 +16,8 @@ public class CartItem {
         this.product = product;
         this.quantity = quantity;
 
-        if (product == null) {
-            throw new IllegalArgumentException("Product cannot be null");
-        }
+        Objects.requireNonNull(product, "Product cannot be null");
+
         if (quantity <= 0) {
             throw new IllegalArgumentException("Quantity cannot be negative or zero");
         }

@@ -1,5 +1,6 @@
 package repository;
 
+import exception.IdAlreadyAssignedException;
 import exception.ProductNotFoundException;
 import model.Electronics;
 import org.junit.jupiter.api.BeforeEach;
@@ -46,7 +47,7 @@ public class ElectronicsRepositoryTest {
         electronicsRepository.add(electronics);
 
         assertThatThrownBy(() -> electronicsRepository.add(electronics))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(IdAlreadyAssignedException.class);
 
         assertThat(electronicsRepository.findAll())
                 .hasSize(1);

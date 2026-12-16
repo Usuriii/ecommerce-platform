@@ -1,5 +1,6 @@
 package repository;
 
+import exception.IdAlreadyAssignedException;
 import exception.ProductNotFoundException;
 import lombok.RequiredArgsConstructor;
 import model.Electronics;
@@ -17,7 +18,7 @@ public class ElectronicsRepository implements Repository<Electronics> {
     @Override
     public void add(Electronics product) {
         if (product.getId() != null) {
-            throw new IllegalArgumentException("Product already has an ID");
+            throw new IdAlreadyAssignedException(product.getName(), product.getId());
         }
         product.assignId(idGenerator.generateId());
         electronicsCatalog.put(product.getId(), product);

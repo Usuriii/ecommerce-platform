@@ -1,5 +1,6 @@
 package model;
 
+import exception.IdAlreadyAssignedException;
 import exception.NoAvailableQuantityException;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -26,7 +27,7 @@ public abstract class Product {
 
     public void assignId(Long id) {
         if (this.id != null) {
-            throw new IllegalArgumentException("Product with this ID already exist");
+            throw new IdAlreadyAssignedException(getName(), this.id);
         }
         this.id = id;
     }

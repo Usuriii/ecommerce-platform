@@ -1,7 +1,6 @@
 package cli;
 
-import exception.NoAvailableQuantityException;
-import exception.ProductNotFoundException;
+import exception.ShopException;
 import lombok.RequiredArgsConstructor;
 import model.*;
 import model.enums.*;
@@ -60,8 +59,10 @@ public class CommandLineInterface {
             }
         } catch (NumberFormatException e) {
             System.err.println(("Enter a valid number"));
-        } catch (IllegalArgumentException | ProductNotFoundException | NoAvailableQuantityException e) {
+        } catch (IllegalArgumentException e) {
             System.err.println((e.getMessage()));
+        } catch (ShopException e) {
+            System.err.println(e.getClass().getSimpleName() + ": " + e.getMessage());
         }
     }
 

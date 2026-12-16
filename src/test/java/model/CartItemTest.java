@@ -32,7 +32,7 @@ public class CartItemTest {
     @Test
     void shouldThrowExceptionWhenProductIsNull() {
         assertThatThrownBy(() -> new CartItem(null, 1))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(NullPointerException.class);
     }
 
     @Test
