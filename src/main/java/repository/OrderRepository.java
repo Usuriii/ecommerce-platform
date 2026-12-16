@@ -1,5 +1,6 @@
 package repository;
 
+import exception.IdAlreadyAssignedException;
 import model.Order;
 
 import java.util.HashMap;
@@ -14,7 +15,7 @@ public class OrderRepository {
 
     public void add(Order order) {
         if (order.getId() != null) {
-            throw new IllegalArgumentException("Order already has an ID");
+            throw new IdAlreadyAssignedException("Order", order.getId());
         }
         order.assignId(id.incrementAndGet());
         orders.put(order.getId(), order);

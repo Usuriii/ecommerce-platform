@@ -1,5 +1,6 @@
 package repository;
 
+import exception.IdAlreadyAssignedException;
 import exception.ProductNotFoundException;
 import model.Smartphone;
 import model.enums.PhoneAccessory;
@@ -57,7 +58,7 @@ public class SmartphoneRepositoryTest {
         smartphoneRepository.add(smartphone);
 
         assertThatThrownBy(() -> smartphoneRepository.add(smartphone))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(IdAlreadyAssignedException.class);
 
         assertThat(smartphoneRepository.findAll())
                 .hasSize(1);

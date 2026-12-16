@@ -1,6 +1,7 @@
 package service;
 
 import exception.ProductNotFoundException;
+import exception.UnsupportedProductTypeException;
 import model.*;
 import model.enums.*;
 import org.junit.jupiter.api.BeforeEach;
@@ -111,7 +112,7 @@ public class ProductServiceTest {
         };
 
         assertThatThrownBy(() -> productService.addProduct(product))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(UnsupportedProductTypeException.class);
 
         verifyNoInteractions(computerRepository, smartphoneRepository, electronicsRepository);
     }

@@ -1,5 +1,6 @@
 package repository;
 
+import exception.IdAlreadyAssignedException;
 import exception.ProductNotFoundException;
 import model.Computer;
 import model.enums.ComputerProcessor;
@@ -58,7 +59,7 @@ public class ComputerRepositoryTest {
         computerRepository.add(computer);
 
         assertThatThrownBy(() -> computerRepository.add(computer))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(IdAlreadyAssignedException.class);
 
         assertThat(computerRepository.findAll())
                 .hasSize(1);

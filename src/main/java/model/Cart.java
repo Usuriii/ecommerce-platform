@@ -3,14 +3,14 @@ package model;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Cart {
     private final List<CartItem> cartItems = new ArrayList<>();
 
     public void add(Product product, int quantity) {
-        if (product == null) {
-            throw new IllegalArgumentException("Product cannot be null");
-        }
+        Objects.requireNonNull(product, "Product cannot be null");
+
         if (quantity <= 0) {
             throw new IllegalArgumentException("Quantity cannot be negative or zero");
         }

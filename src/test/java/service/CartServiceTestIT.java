@@ -1,5 +1,6 @@
 package service;
 
+import exception.EmptyCartException;
 import exception.NoAvailableQuantityException;
 import exception.ProductNotFoundException;
 import model.*;
@@ -75,6 +76,7 @@ public class CartServiceTestIT {
     @Test
     void shouldThrowExceptionWhenProductDoesNotExistInRepository() {
         Product unknowProduct = new Electronics("Monitor", BigDecimal.valueOf(500), 3);
+        unknowProduct.assignId(99L);
 
         assertThatThrownBy(() -> service.add(unknowProduct, 1))
                 .isInstanceOf(ProductNotFoundException.class);
@@ -93,13 +95,13 @@ public class CartServiceTestIT {
     @Test
     void shouldThrowExceptionWhenPlacingEmptyOrder() {
         assertThatThrownBy(() -> service.placeOrder(customer))
-                .isInstanceOf(IllegalStateException.class);
+                .isInstanceOf(EmptyCartException.class);
     }
 
     @Test
     void shouldThrowExceptionWhenPlacingOrderWithEmptyCart() {
         assertThatThrownBy(() -> service.placeOrder(customer))
-                .isInstanceOf(IllegalStateException.class);
+                .isInstanceOf(EmptyCartException.class);
 
         assertThat(orderRepository.findAll())
                 .isEmpty();
@@ -110,7 +112,7 @@ public class CartServiceTestIT {
         service.add(product, 2);
 
         assertThatThrownBy(() -> service.placeOrder(null))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(NullPointerException.class);
 
         assertThat(service.getCartItems())
                 .hasSize(1);

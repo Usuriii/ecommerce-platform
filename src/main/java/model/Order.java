@@ -1,5 +1,7 @@
 package model;
 
+import exception.IdAlreadyAssignedException;
+import exception.InvalidOrderStateException;
 import lombok.Getter;
 import lombok.ToString;
 import model.enums.OrderStatus;
@@ -7,6 +9,7 @@ import model.enums.OrderStatus;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 
 @Getter
 @ToString
@@ -19,11 +22,11 @@ public class Order {
     private final LocalDateTime createdAt;
 
     public Order(Customer customer, List<CartItem> items, BigDecimal totalPrice) {
-        if (customer == null) {
-            throw new IllegalArgumentException("Customer cannot be null");
-        }
-        if (items == null || items.isEmpty()) {
-            throw new IllegalArgumentException("Cart items cannot be null or empty");
+        Objects.requireNonNull(customer, "Customer cannot be null");
+        Objects.requireNonNull(items, "Order items cannot be null");
+
+        if (items.isEmpty()) {
+            throw new IllegalArgumentException("Order must contain at least one item");
         }
         this.customer = customer;
         this.items = List.copyOf(items);
@@ -34,28 +37,28 @@ public class Order {
 
     public void assignId(Long id) {
         if (this.id != null) {
-            throw new IllegalArgumentException("Order with this ID already exist");
+            throw new IdAlreadyAssignedException("Order", this.id);
         }
         this.id = id;
     }
 
     public void markAsProcessing() {
         if (status != OrderStatus.NEW) {
-            throw new IllegalStateException("Order status can only change from NEW to PROCESSING");
+            throw new InvalidOrderStateException(status, OrderStatus.PROCESSING);
         }
         status = OrderStatus.PROCESSING;
     }
 
     public void markAsRejected() {
         if (status != OrderStatus.NEW && status != OrderStatus.PROCESSING) {
-            throw new IllegalStateException("Order status can only change from NEW to REJECTED");
+            throw new InvalidOrderStateException(status, OrderStatus.REJECTED);
         }
         status = OrderStatus.REJECTED;
     }
 
     public void markAsCompleted() {
         if (status != OrderStatus.PROCESSING) {
-            throw new IllegalStateException("Order status can only change from PROCESSING to COMPLETED");
+            throw new InvalidOrderStateException(status, OrderStatus.COMPLETED);
         }
         status = OrderStatus.COMPLETED;
     }

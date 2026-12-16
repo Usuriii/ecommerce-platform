@@ -1,6 +1,7 @@
 package service;
 
 import exception.ProductNotFoundException;
+import exception.UnsupportedProductTypeException;
 import lombok.RequiredArgsConstructor;
 import model.Computer;
 import model.Electronics;
@@ -21,7 +22,7 @@ public class ProductService {
     private final ElectronicsRepository electronicsRepository;
 
     public void addProduct(Product product) {
-        Objects.requireNonNull(product);
+        Objects.requireNonNull(product, "Product cannot be null");
 
         if (product instanceof Computer computer) {
             computerRepository.add(computer);
@@ -30,12 +31,12 @@ public class ProductService {
         } else if (product instanceof Electronics electronics) {
             electronicsRepository.add(electronics);
         } else {
-            throw new IllegalArgumentException("Unsupported product type");
+            throw new UnsupportedProductTypeException();
         }
     }
 
     public void updateProduct(Product product) {
-        Objects.requireNonNull(product);
+        Objects.requireNonNull(product, "Product cannot be null");
 
         if (product instanceof Computer computer) {
             computerRepository.update(computer);
@@ -44,7 +45,7 @@ public class ProductService {
         } else if (product instanceof Electronics electronics) {
             electronicsRepository.update(electronics);
         } else {
-            throw new IllegalArgumentException("Unsupported product type");
+            throw new UnsupportedProductTypeException();
         }
     }
 
