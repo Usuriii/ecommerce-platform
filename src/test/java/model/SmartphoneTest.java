@@ -2,10 +2,10 @@ package model;
 
 import model.enums.PhoneAccessory;
 import model.enums.PhoneColor;
+import model.enums.PhoneModel;
 import model.enums.PhoneStorage;
 import org.junit.jupiter.api.Test;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
@@ -16,8 +16,7 @@ public class SmartphoneTest {
     @Test
     void shouldCalculateBasePrice() {
         Smartphone smartphone = new Smartphone(
-                "Nokia",
-                BigDecimal.valueOf(1000),
+                PhoneModel.IPHONE_15,
                 10,
                 PhoneColor.BLACK,
                 PhoneStorage.GB_64,
@@ -25,14 +24,13 @@ public class SmartphoneTest {
         );
 
         assertThat(smartphone.finalPrice())
-                .isEqualByComparingTo("1000");
+                .isEqualByComparingTo("2399");
     }
 
     @Test
     void shouldCalculatePriceWithAccessories() {
         Smartphone smartphone = new Smartphone(
-                "Nokia",
-                BigDecimal.valueOf(1000),
+                PhoneModel.IPHONE_15,
                 10,
                 PhoneColor.BLACK,
                 PhoneStorage.GB_64,
@@ -40,14 +38,13 @@ public class SmartphoneTest {
         );
 
         assertThat(smartphone.finalPrice())
-                .isEqualByComparingTo("1168");
+                .isEqualByComparingTo("2567");
     }
 
     @Test
     void shouldCreateNewSmartphoneWithConfiguration() {
         Smartphone original = new Smartphone(
-                "Nokia",
-                BigDecimal.valueOf(1000),
+                PhoneModel.IPHONE_15,
                 10,
                 PhoneColor.BLACK,
                 PhoneStorage.GB_64,
@@ -66,8 +63,7 @@ public class SmartphoneTest {
     @Test
     void shouldNotModifyOriginalSmartphone() {
         Smartphone original = new Smartphone(
-                "Nokia",
-                BigDecimal.valueOf(1000),
+                PhoneModel.IPHONE_15,
                 10,
                 PhoneColor.BLACK,
                 PhoneStorage.GB_64,
@@ -87,8 +83,7 @@ public class SmartphoneTest {
     @Test
     void shouldThrowExceptionWhenComponentIsNull() {
         assertThatThrownBy(() -> new Smartphone(
-                "Nokia",
-                BigDecimal.valueOf(1000),
+                PhoneModel.IPHONE_15,
                 10,
                 null,
                 PhoneStorage.GB_64,

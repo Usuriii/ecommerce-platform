@@ -12,16 +12,15 @@ import java.math.BigDecimal;
 @Getter
 @ToString
 public abstract class Product {
+    @ToString.Exclude
     private Long id;
     private final String name;
-    private final BigDecimal basePrice;
     @EqualsAndHashCode.Exclude
     private int availableQuantity;
 
-    public Product(String name, BigDecimal basePrice, int availableQuantity) {
-        validate(name, basePrice, availableQuantity);
+    public Product(String name, int availableQuantity) {
+        validate(name, availableQuantity);
         this.name = name;
-        this.basePrice = basePrice;
         this.availableQuantity = availableQuantity;
     }
 
@@ -32,12 +31,9 @@ public abstract class Product {
         this.id = id;
     }
 
-    private void validate(String name, BigDecimal price, int availableQuantity) {
+    private void validate(String name, int availableQuantity) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Name cannot be null or blank");
-        }
-        if (price == null || price.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("Price cannot be null or negative");
         }
         if (availableQuantity < 0) {
             throw new IllegalArgumentException("Quantity cannot be negative");

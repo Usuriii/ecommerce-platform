@@ -26,11 +26,13 @@ public class SmartphoneRepository implements Repository<Smartphone> {
 
     @Override
     public void update(Smartphone product) {
-        if (smartphoneCatalog.containsKey(product.getId())) {
-            smartphoneCatalog.replace(product.getId(), product);
-        } else {
+        if (!smartphoneCatalog.containsKey(product.getId())) {
             throw new ProductNotFoundException(product.getId());
         }
+        if (smartphoneCatalog.get(product.getId()).getModel() != product.getModel()) {
+            throw new IllegalArgumentException("Cannot change model of product with ID: " + product.getId());
+        }
+        smartphoneCatalog.replace(product.getId(), product);
     }
 
     @Override

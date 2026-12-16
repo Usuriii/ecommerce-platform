@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 @Getter
 @RequiredArgsConstructor
 public enum ComputerProcessor {
-    INTEL_CORE_I3("Intel Core i3-14300", BigDecimal.ZERO),
+    INTEL_CORE_I3("Intel Core i3-14300", new BigDecimal("789")),
     INTEL_CORE_I5("Intel Core i5-14600K", new BigDecimal("1159")),
     AMD_RYZEN_5("AMD Ryzen 5 7600X", new BigDecimal("749")),
     INTEL_CORE_I7("Intel Core i7-14700K", new BigDecimal("1549")),
@@ -17,10 +17,10 @@ public enum ComputerProcessor {
     AMD_RYZEN_9("AMD Ryzen 9 9950X3D", new BigDecimal("2749"));
 
     private final String description;
-    private final BigDecimal additionalPrice;
+    private final BigDecimal price;
 
     @Override
     public String toString() {
-        return description + " - additional price: " + additionalPrice + " PLN";
+        return description + " - price: " + price + " PLN";
     }
 }
