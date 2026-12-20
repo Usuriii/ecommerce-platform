@@ -5,14 +5,12 @@ import exception.ProductNotFoundException;
 import lombok.RequiredArgsConstructor;
 import model.Smartphone;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 @RequiredArgsConstructor
 public class SmartphoneRepository implements Repository<Smartphone> {
-    private final Map<Long, Smartphone> smartphoneCatalog = new HashMap<>();
+    private final Map<Long, Smartphone> smartphoneCatalog = new ConcurrentHashMap<>();
     private final IdGenerator idGenerator;
 
     @Override
@@ -26,20 +24,22 @@ public class SmartphoneRepository implements Repository<Smartphone> {
 
     @Override
     public void update(Smartphone product) {
-        if (!smartphoneCatalog.containsKey(product.getId())) {
+        Objects.requireNonNull(product, "Smartphone cannot be null");
+        Smartphone smartphone = smartphoneCatalog.computeIfPresent(product.getId(), (k, v) -> {
+            if (v.getModel() != product.getModel()) {
+                throw new IllegalArgumentException("Cannot change model of product with ID: " + v.getId());
+            }
+            return product;
+        });
+        if (smartphone == null) {
             throw new ProductNotFoundException(product.getId());
         }
-        if (smartphoneCatalog.get(product.getId()).getModel() != product.getModel()) {
-            throw new IllegalArgumentException("Cannot change model of product with ID: " + product.getId());
-        }
-        smartphoneCatalog.replace(product.getId(), product);
     }
 
     @Override
     public void delete(Long id) {
-        if (smartphoneCatalog.containsKey(id)) {
-            smartphoneCatalog.remove(id);
-        } else {
+        Objects.requireNonNull(id, "ID cannot be null");
+        if (smartphoneCatalog.remove(id) == null) {
             throw new ProductNotFoundException(id);
         }
     }

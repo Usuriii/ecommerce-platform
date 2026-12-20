@@ -3,14 +3,14 @@ package repository;
 import exception.IdAlreadyAssignedException;
 import model.Order;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 public class OrderRepository {
-    private final Map<Long, Order> orders = new HashMap<>();
+    private final Map<Long, Order> orders = new ConcurrentHashMap<>();
     private final AtomicLong id = new AtomicLong();
 
     public void add(Order order) {

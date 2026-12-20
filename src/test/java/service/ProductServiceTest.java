@@ -118,6 +118,7 @@ public class ProductServiceTest {
 
     @Test
     void shouldUpdateComputerInComputerRepository() {
+        computer.assignId(1L);
         productService.updateProduct(computer);
 
         verify(computerRepository).update(computer);
@@ -126,6 +127,7 @@ public class ProductServiceTest {
 
     @Test
     void shouldUpdateSmartphoneInSmartphoneRepository() {
+        smartphone.assignId(2L);
         productService.updateProduct(smartphone);
 
         verify(smartphoneRepository).update(smartphone);
@@ -134,6 +136,7 @@ public class ProductServiceTest {
 
     @Test
     void shouldUpdateElectronicsInElectronicsRepository() {
+        electronics.assignId(3L);
         productService.updateProduct(electronics);
 
         verify(electronicsRepository).update(electronics);
@@ -195,7 +198,7 @@ public class ProductServiceTest {
     @Test
     void shouldThrowExceptionWhenDeletingProductWithNullId() {
         assertThatThrownBy(() -> productService.deleteProduct(null))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(NullPointerException.class);
 
         verifyNoInteractions(computerRepository, smartphoneRepository, electronicsRepository);
     }
@@ -244,7 +247,7 @@ public class ProductServiceTest {
     @Test
     void shouldThrowExceptionWhenSearchingWithNullId() {
         assertThatThrownBy(() -> productService.getProductById(null))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(NullPointerException.class);
 
         verifyNoInteractions(computerRepository, smartphoneRepository, electronicsRepository);
     }
@@ -298,5 +301,12 @@ public class ProductServiceTest {
 
         assertThat(productService.getAllProducts())
                 .hasSize(3);
+    }
+
+    @Test
+    void shouldThrowExceptionWhenUpdatingProductWithoutId() {
+        assertThatThrownBy(() -> productService.updateProduct(computer))
+                .isInstanceOf(NullPointerException.class)
+                .hasMessage("Product ID cannot be null");
     }
 }

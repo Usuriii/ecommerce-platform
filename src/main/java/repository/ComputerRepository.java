@@ -5,14 +5,12 @@ import exception.ProductNotFoundException;
 import lombok.RequiredArgsConstructor;
 import model.Computer;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 @RequiredArgsConstructor
 public class ComputerRepository implements Repository<Computer> {
-    private final Map<Long, Computer> computerCatalog = new HashMap<>();
+    private final Map<Long, Computer> computerCatalog = new ConcurrentHashMap<>();
     private final IdGenerator idGenerator;
 
     @Override
@@ -26,24 +24,24 @@ public class ComputerRepository implements Repository<Computer> {
 
     @Override
     public void update(Computer product) {
-        if (computerCatalog.containsKey(product.getId())) {
-            computerCatalog.replace(product.getId(), product);
-        } else {
+        Objects.requireNonNull(product, "Computer cannot be null");
+        Computer computer = computerCatalog.computeIfPresent(product.getId(), (k, v) -> product);
+        if (computer == null) {
             throw new ProductNotFoundException(product.getId());
         }
     }
 
     @Override
     public void delete(Long id) {
-        if (computerCatalog.containsKey(id)) {
-            computerCatalog.remove(id);
-        } else {
+        Objects.requireNonNull(id, "ID cannot be null");
+        if (computerCatalog.remove(id) == null) {
             throw new ProductNotFoundException(id);
         }
     }
 
     @Override
     public Optional<Computer> findById(Long id) {
+        Objects.requireNonNull(id, "ID cannot be null");
         return Optional.ofNullable(computerCatalog.get(id));
     }
 
