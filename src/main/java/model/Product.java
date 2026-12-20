@@ -16,7 +16,7 @@ public abstract class Product {
     private Long id;
     private final String name;
     @EqualsAndHashCode.Exclude
-    private int availableQuantity;
+    private volatile int availableQuantity;
 
     public Product(String name, int availableQuantity) {
         validate(name, availableQuantity);
@@ -40,7 +40,7 @@ public abstract class Product {
         }
     }
 
-    public void decreaseStock(int quantity) {
+    public synchronized void decreaseStock(int quantity) {
         if (quantity <= 0) {
             throw new IllegalArgumentException("Requested quantity cannot be negative or zero");
         }

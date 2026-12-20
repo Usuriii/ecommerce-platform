@@ -18,7 +18,7 @@ public class Order {
     private final Customer customer;
     private final List<CartItem> items;
     private final BigDecimal totalPrice;
-    private OrderStatus status;
+    private volatile OrderStatus status;
     private final LocalDateTime createdAt;
 
     public Order(Customer customer, List<CartItem> items, BigDecimal totalPrice) {
@@ -42,21 +42,21 @@ public class Order {
         this.id = id;
     }
 
-    public void markAsProcessing() {
+    public synchronized void markAsProcessing() {
         if (status != OrderStatus.NEW) {
             throw new InvalidOrderStateException(status, OrderStatus.PROCESSING);
         }
         status = OrderStatus.PROCESSING;
     }
 
-    public void markAsRejected() {
+    public synchronized void markAsRejected() {
         if (status != OrderStatus.NEW && status != OrderStatus.PROCESSING) {
             throw new InvalidOrderStateException(status, OrderStatus.REJECTED);
         }
         status = OrderStatus.REJECTED;
     }
 
-    public void markAsCompleted() {
+    public synchronized void markAsCompleted() {
         if (status != OrderStatus.PROCESSING) {
             throw new InvalidOrderStateException(status, OrderStatus.COMPLETED);
         }

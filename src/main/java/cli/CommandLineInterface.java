@@ -11,6 +11,7 @@ import service.ProductService;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.concurrent.CompletableFuture;
 
 @RequiredArgsConstructor
 public class CommandLineInterface {
@@ -52,6 +53,7 @@ public class CommandLineInterface {
                 case "5" -> clearCart();
                 case "6" -> placeOrder();
                 case "0" -> {
+                    orderProcessor.close();
                     System.out.println("Bye!");
                     running = false;
                 }
@@ -140,8 +142,15 @@ public class CommandLineInterface {
             return;
         }
         Order order = cartService.placeOrder(getCustomerDetails());
-        String invoice = orderProcessor.processOrder(order);
-        System.out.println(invoice);
+        CompletableFuture<String> invoiceFuture = orderProcessor.processOrderAsync(order);
+        System.out.println("Order accepted, ID " + order.getId());
+        invoiceFuture
+                .thenAccept(System.out::println)
+                .exceptionally(e -> {
+                    Throwable cause = e.getCause() != null ? e.getCause() : e;
+                    System.err.println("Order failed: " + cause.getMessage());
+                    return null;
+                });
     }
 
     private Customer getCustomerDetails() {

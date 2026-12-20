@@ -37,6 +37,7 @@ public class ProductService {
 
     public void updateProduct(Product product) {
         Objects.requireNonNull(product, "Product cannot be null");
+        Objects.requireNonNull(product.getId(), "Product ID cannot be null");
 
         if (product instanceof Computer computer) {
             computerRepository.update(computer);
@@ -50,8 +51,9 @@ public class ProductService {
     }
 
     public void deleteProduct(Long id) {
-        if (id == null || id <= 0) {
-            throw new IllegalArgumentException("Id cannot be null or negative");
+        Objects.requireNonNull(id, "ID cannot be null");
+        if (id <= 0) {
+            throw new IllegalArgumentException("ID cannot be negative");
         }
 
         if (computerRepository.findById(id).isPresent()) {
@@ -66,8 +68,9 @@ public class ProductService {
     }
 
     public Product getProductById(Long id) {
-        if (id == null || id <= 0) {
-            throw new IllegalArgumentException("Id cannot be null or negative");
+        Objects.requireNonNull(id, "ID cannot be null");
+        if (id <= 0) {
+            throw new IllegalArgumentException("ID cannot be negative");
         }
 
         return computerRepository.findById(id)

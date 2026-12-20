@@ -10,12 +10,17 @@ import model.Product;
 
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 public class OrderProcessor {
     private final ProductService productService;
     private final InvoiceGenerator invoiceGenerator;
+    private final ExecutorService executor = Executors.newFixedThreadPool(4);
 
     public String processOrder(Order order) {
         Objects.requireNonNull(order, "Order cannot be null");
@@ -47,7 +52,7 @@ public class OrderProcessor {
         }
     }
 
-    private void decreaseOrderItemsStock(Order order) {
+    private synchronized void decreaseOrderItemsStock(Order order) {
         Map<Long, Integer> summaryOrderItemsQuantity = order.getItems().stream()
                 .collect(Collectors.groupingBy(
                         item -> item.getProduct().getId(),
@@ -56,5 +61,21 @@ public class OrderProcessor {
 
         summaryOrderItemsQuantity.forEach(this::checkAvailable);
         summaryOrderItemsQuantity.forEach((id, quantity) -> findProduct(id).decreaseStock(quantity));
+    }
+
+    public CompletableFuture<String> processOrderAsync(Order order) {
+        return CompletableFuture.supplyAsync(() -> processOrder(order), executor);
+    }
+
+    public void close() {
+        executor.shutdown();
+        try {
+            if (!executor.awaitTermination(30, TimeUnit.SECONDS)) {
+                executor.shutdownNow();
+            }
+        } catch (InterruptedException e) {
+            executor.shutdownNow();
+            Thread.currentThread().interrupt();
+        }
     }
 }
