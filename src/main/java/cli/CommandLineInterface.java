@@ -32,12 +32,13 @@ public class CommandLineInterface {
 
     private void displayMenu() {
         System.out.println("""
-                1. Display products
+                \n1. Display products
                 2. Add product to cart
                 3. View shopping cart
                 4. Remove product from cart
                 5. Clear shopping cart
                 6. Place an order
+                7. Apply promo code
                 0. Exit
                 """
         );
@@ -52,6 +53,7 @@ public class CommandLineInterface {
                 case "4" -> removeProductFromCart();
                 case "5" -> clearCart();
                 case "6" -> placeOrder();
+                case "7" -> applyPromoCode();
                 case "0" -> {
                     orderProcessor.close();
                     System.out.println("Bye!");
@@ -108,8 +110,12 @@ public class CommandLineInterface {
     private void displayCart() {
         if (cartService.getCartItems().isEmpty()) {
             System.out.println("Cart is empty");
+            return;
         }
-        cartService.getCartItems().forEach(System.out::println);
+        cartService.getCartItems().forEach(cartItem ->
+                System.out.println(cartItem.getProduct().getName() + " - quantity: " + cartItem.getQuantity() +
+                        " - summary price: " + cartItem.summaryPrice() + " PLN"));
+        System.out.println("Total price: " + cartService.getTotalPrice() + " PLN");
     }
 
     private void removeProductFromCart() {
@@ -219,5 +225,16 @@ public class CommandLineInterface {
             }
             System.out.println("Type yes or no");
         }
+    }
+
+    private void applyPromoCode() {
+        System.out.println("Enter promo code:");
+        String promoCode = scanner.nextLine().trim();
+        if (promoCode.isEmpty()) {
+            System.err.println("No promo code entered");
+            return;
+        }
+        cartService.applyPromoCode(promoCode);
+        System.out.println("Promo code applied. Total price: " + cartService.getTotalPrice() + " PLN");
     }
 }

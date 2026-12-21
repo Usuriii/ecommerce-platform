@@ -55,6 +55,14 @@ public class InvoiceGenerator {
         }
         invoice.append(LINE).append('\n');
 
+        BigDecimal subtotal = order.getItems().stream()
+                .map(CartItem::summaryPrice)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal discount = subtotal.subtract(order.getTotalPrice());
+        if (discount.signum() > 0) {
+            invoice.append("Discount: -").append(money(discount)).append(" PLN\n");
+        }
+
         invoice.append("TOTAL: ").append(money(order.getTotalPrice())).append(" PLN\n");
 
         return invoice.toString();
