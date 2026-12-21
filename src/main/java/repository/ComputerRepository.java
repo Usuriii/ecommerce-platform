@@ -41,7 +41,6 @@ public class ComputerRepository implements Repository<Computer> {
 
     @Override
     public Optional<Computer> findById(Long id) {
-        Objects.requireNonNull(id, "ID cannot be null");
         return Optional.ofNullable(computerCatalog.get(id));
     }
 

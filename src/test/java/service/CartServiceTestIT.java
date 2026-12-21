@@ -165,4 +165,27 @@ public class CartServiceTestIT {
         assertThat(order.getTotalPrice())
                 .isEqualByComparingTo("700");
     }
+
+    @Test
+    void shouldApplyTenPercentDiscountForXmasCode() {
+        service.add(product, 1);
+        service.applyPromoCode("XMAS");
+        Order order = service.placeOrder(customer);
+
+        assertThat(order.getTotalPrice())
+                .isEqualByComparingTo(BigDecimal.valueOf(90));
+    }
+
+    @Test
+    void shouldResetDiscountAfterPlacingOrder() {
+        service.add(product, 1);
+        service.applyPromoCode("XMAS");
+        service.placeOrder(customer);
+
+        service.add(product, 1);
+        Order secondOrder = service.placeOrder(customer);
+
+        assertThat(secondOrder.getTotalPrice())
+                .isEqualByComparingTo(BigDecimal.valueOf(100));
+    }
 }
