@@ -1,6 +1,7 @@
 package service;
 
 import exception.EmptyCartException;
+import exception.InvalidPromoCodeException;
 import exception.NoAvailableQuantityException;
 import exception.ProductNotFoundException;
 import model.*;
@@ -188,4 +189,87 @@ public class CartServiceTestIT {
         assertThat(secondOrder.getTotalPrice())
                 .isEqualByComparingTo(BigDecimal.valueOf(100));
     }
+
+    @Test
+    void shouldReturnZeroDiscountWhenNoPromoCodeIsApplied() {
+        service.add(product, 2);
+
+        assertThat(service.getDiscount())
+                .isEqualByComparingTo("0");
+    }
+
+    @Test
+    void shouldReturnTenPercentOfCartTotalAsDiscountWhenXmasCodeIsApplied() {
+        service.add(product, 2);
+        service.applyPromoCode("XMAS");
+
+        assertThat(service.getDiscount())
+                .isEqualByComparingTo("20");
+        assertThat(service.getTotalPrice())
+                .isEqualByComparingTo("180");
+    }
+
+    @Test
+    void shouldClearCartAndResetDiscount() {
+        service.add(product, 1);
+        service.applyPromoCode("XMAS");
+
+        service.clear();
+
+        assertThat(service.getCartItems())
+                .isEmpty();
+        service.add(product, 1);
+        assertThat(service.getDiscount())
+                .isEqualByComparingTo("0");
+        assertThat(service.getTotalPrice())
+                .isEqualByComparingTo("100");
+    }
+
+    @Test
+    void shouldIgnoreCaseAndSpacesInPromoCode() {
+        service.add(product, 1);
+
+        service.applyPromoCode(" xmas ");
+
+        assertThat(service.getTotalPrice())
+                .isEqualByComparingTo("90");
+    }
+
+    @Test
+    void shouldThrowExceptionWhenPromoCodeIsInvalid() {
+        assertThatThrownBy(() -> service.applyPromoCode("WRONG"))
+                .isInstanceOf(InvalidPromoCodeException.class);
+    }
+
+    @Test
+    void shouldKeepDiscountWhenInvalidPromoCodeIsApplied() {
+        service.add(product, 1);
+        service.applyPromoCode("XMAS");
+
+        assertThatThrownBy(() -> service.applyPromoCode("WRONG"))
+                .isInstanceOf(InvalidPromoCodeException.class);
+
+        assertThat(service.getTotalPrice())
+                .isEqualByComparingTo("90");
+    }
+
+    @Test
+    void shouldThrowExceptionWhenPromoCodeIsNull() {
+        assertThatThrownBy(() -> service.applyPromoCode(null))
+                .isInstanceOf(NullPointerException.class);
+    }
+
+    @Test
+    void shouldReturnAllItemsFromCart() {
+        Product keyboard = new Electronics("Keyboard", BigDecimal.valueOf(200), 5);
+        productService.addProduct(keyboard);
+        service.add(product, 2);
+        service.add(keyboard, 1);
+
+        assertThat(service.getCartItems())
+                .extracting(CartItem::getProduct)
+                .containsExactly(product, keyboard);
+    }
+
+
 }
