@@ -7,13 +7,15 @@ import model.Order;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.time.LocalDateTime;
+import java.time.Instant;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.Objects;
 
 /**
  * Generates the text of the invoice for an order: seller, buyer, items, discount (if any) and total price.
+ * Dates are shown in the time zone given in the constructor.
  */
 @RequiredArgsConstructor
 public class InvoiceGenerator {
@@ -22,6 +24,7 @@ public class InvoiceGenerator {
     private static final String ITEM_FORMAT = "%-24.24s %5d %14s %14s%n";
     private static final String HEADER_FORMAT = "%-24s %5s %14s %14s%n";
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+    private final ZoneId zoneId;
 
     public String generate(Order order) {
         Objects.requireNonNull(order, "Order cannot be null");
@@ -30,16 +33,16 @@ public class InvoiceGenerator {
             throw new IllegalArgumentException("Order must be saved (have an ID) before an invoice is generated");
         }
 
-        LocalDateTime createdAt = order.getCreatedAt();
+        Instant createdAt = order.getCreatedAt();
         Customer customer = order.getCustomer();
         StringBuilder invoice = new StringBuilder();
 
-        invoice.append("INVOICE FV/").append(order.getId()).append('/').append(createdAt.getYear()).append('\n');
-        invoice.append("Issue date: ").append(createdAt.format(DATE_FORMAT)).append("\n\n");
+        invoice.append("INVOICE FV/").append(order.getId()).append('/').append(createdAt.atZone(zoneId).getYear()).append('\n');
+        invoice.append("Issue date: ").append(DATE_FORMAT.withZone(zoneId).format(createdAt)).append("\n\n");
 
         invoice.append("SELLER:\n");
-        invoice.append("Example Electronics Ltd.\n");
-        invoice.append("10 Example Street, Warsaw, Poland\n\n");
+        invoice.append("Electronics shop.\n");
+        invoice.append("10 Somewhere, Warsaw, Poland\n\n");
 
         invoice.append("BUYER:\n");
         invoice.append(customer.getFirstName()).append(' ').append(customer.getLastName()).append('\n');

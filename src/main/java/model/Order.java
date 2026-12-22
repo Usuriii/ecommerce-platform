@@ -7,7 +7,7 @@ import lombok.ToString;
 import model.enums.OrderStatus;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 
@@ -24,7 +24,7 @@ public class Order {
     private final List<CartItem> items;
     private final BigDecimal totalPrice;
     private volatile OrderStatus status;
-    private final LocalDateTime createdAt;
+    private final Instant createdAt;
 
     public Order(Customer customer, List<CartItem> items, BigDecimal totalPrice) {
         Objects.requireNonNull(customer, "Customer cannot be null");
@@ -37,7 +37,7 @@ public class Order {
         this.items = List.copyOf(items);
         this.totalPrice = totalPrice;
         this.status = OrderStatus.NEW;
-        this.createdAt = LocalDateTime.now();
+        this.createdAt = Instant.now();
     }
 
     public void assignId(Long id) {

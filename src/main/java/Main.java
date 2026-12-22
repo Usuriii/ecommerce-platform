@@ -8,6 +8,7 @@ import service.OrderProcessor;
 import service.ProductService;
 
 import java.math.BigDecimal;
+import java.time.ZoneId;
 import java.util.List;
 
 public class Main {
@@ -17,7 +18,7 @@ public class Main {
         SmartphoneRepository smartphoneRepository = new SmartphoneRepository(idGenerator);
         ElectronicsRepository electronicsRepository = new ElectronicsRepository(idGenerator);
         ProductService productService = ProductService.initialize(computerRepository, smartphoneRepository, electronicsRepository);
-        InvoiceGenerator invoiceGenerator = new InvoiceGenerator();
+        InvoiceGenerator invoiceGenerator = new InvoiceGenerator(ZoneId.of("Europe/Warsaw"));
         OrderProcessor orderProcessor = new OrderProcessor(productService, invoiceGenerator);
         OrderRepository orderRepository = new OrderRepository();
         Cart cart = new Cart();
