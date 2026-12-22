@@ -12,6 +12,7 @@ import repository.IdGenerator;
 import repository.SmartphoneRepository;
 
 import java.math.BigDecimal;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.*;
@@ -37,7 +38,7 @@ public class OrderProcessorConcurrencyTestIT {
     void setUp() {
         pool = Executors.newFixedThreadPool(10);
         customer = new Customer("Jan", "Kowalski", "aaa@o2.pl", "niewiem 12-222");
-        invoiceGenerator = new InvoiceGenerator();
+        invoiceGenerator = new InvoiceGenerator(ZoneId.of("Europe/Warsaw"));
         idGenerator = new IdGenerator();
         computerRepository = new ComputerRepository(idGenerator);
         smartphoneRepository = new SmartphoneRepository(idGenerator);
