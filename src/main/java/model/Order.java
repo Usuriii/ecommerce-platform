@@ -11,6 +11,11 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 
+
+/**
+ * Order placed by a customer.
+ * A new order has the status NEW. The status changes only through the markAs... methods.
+ */
 @Getter
 @ToString
 public class Order {

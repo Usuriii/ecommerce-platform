@@ -8,6 +8,9 @@ import model.Computer;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * Keeps computers in memory. Methods are documented in Repository.
+ */
 @RequiredArgsConstructor
 public class ComputerRepository implements Repository<Computer> {
     private final Map<Long, Computer> computerCatalog = new ConcurrentHashMap<>();

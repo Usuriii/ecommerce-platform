@@ -8,6 +8,9 @@ import model.Electronics;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * Keeps electronics in memory. Methods are documented in Repository.
+ */
 @RequiredArgsConstructor
 public class ElectronicsRepository implements Repository<Electronics> {
     private final Map<Long, Electronics> electronicsCatalog = new ConcurrentHashMap<>();

@@ -13,6 +13,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Smartphone with a model, color, storage and accessories.
+ * Its price is the model price plus the extra prices of the color, the storage and all accessories.
+ */
 @EqualsAndHashCode(callSuper = true)
 @Getter
 @ToString(callSuper = true)

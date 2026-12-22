@@ -6,12 +6,23 @@ import lombok.ToString;
 import java.math.BigDecimal;
 import java.util.Objects;
 
+/**
+ * One line of the cart: a product and how many items of it.
+ */
 @Getter
 @ToString
 public class CartItem {
     private final Product product;
     private final int quantity;
 
+    /**
+     * Creates a cart item.
+     *
+     * @param product  the product.
+     * @param quantity how many items, must be greater than zero.
+     * @throws NullPointerException     when the product is null.
+     * @throws IllegalArgumentException when the quantity is negative or zero.
+     */
     public CartItem(Product product, int quantity) {
         this.product = product;
         this.quantity = quantity;
@@ -23,6 +34,11 @@ public class CartItem {
         }
     }
 
+    /**
+     * Returns price of product times quantity.
+     *
+     * @return the price.
+     */
     public BigDecimal summaryPrice() {
         return product.finalPrice().multiply(BigDecimal.valueOf(quantity));
     }

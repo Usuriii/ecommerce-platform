@@ -8,6 +8,10 @@ import lombok.ToString;
 
 import java.math.BigDecimal;
 
+
+/**
+ * Base class of all products in the shop. It keeps the ID, the name and the quantity in stock.
+ */
 @EqualsAndHashCode()
 @Getter
 @ToString
