@@ -3,6 +3,9 @@ package model;
 import lombok.Getter;
 import lombok.ToString;
 
+/**
+ * Customer who places an order: first name, last name, email and address.
+ */
 @Getter
 @ToString
 public class Customer {

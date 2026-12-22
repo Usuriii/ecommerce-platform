@@ -8,6 +8,9 @@ import model.Smartphone;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * Keeps smartphones in memory. Methods are documented in Repository, except update method.
+ */
 @RequiredArgsConstructor
 public class SmartphoneRepository implements Repository<Smartphone> {
     private final Map<Long, Smartphone> smartphoneCatalog = new ConcurrentHashMap<>();
@@ -22,6 +25,13 @@ public class SmartphoneRepository implements Repository<Smartphone> {
         smartphoneCatalog.put(product.getId(), product);
     }
 
+    /**
+     * Replaces the saved product with the same ID. The model cannot be changed.
+     *
+     * @param product the new version of product.
+     * @throws IllegalArgumentException when the model is changed.
+     * @throws ProductNotFoundException when there is no such product.
+     */
     @Override
     public void update(Smartphone product) {
         Objects.requireNonNull(product, "Smartphone cannot be null");

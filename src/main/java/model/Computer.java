@@ -11,6 +11,10 @@ import model.enums.Ram;
 import java.math.BigDecimal;
 import java.util.Objects;
 
+/**
+ * Computer built from a processor, RAM, a graphics card and storage.
+ * Its price is the sum of the prices of these parts.
+ */
 @EqualsAndHashCode(callSuper = true)
 @Getter
 @ToString(callSuper = true)

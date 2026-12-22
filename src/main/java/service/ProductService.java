@@ -15,12 +15,23 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Single service for products, sends each operation to the repository matching the product type
+ * (computer, smartphone, electronics)
+ */
 @RequiredArgsConstructor(staticName = "initialize")
 public class ProductService {
     private final ComputerRepository computerRepository;
     private final SmartphoneRepository smartphoneRepository;
     private final ElectronicsRepository electronicsRepository;
 
+    /**
+     * Adds the product to the repository for its type.
+     *
+     * @param product product of supported type.
+     * @throws NullPointerException            if product is null.
+     * @throws UnsupportedProductTypeException for an unknown type.
+     */
     public void addProduct(Product product) {
         Objects.requireNonNull(product, "Product cannot be null");
 
@@ -35,6 +46,13 @@ public class ProductService {
         }
     }
 
+    /**
+     * Updates the product in the repository for its type. The product must already have an ID.
+     *
+     * @param product product of supported type.
+     * @throws NullPointerException            if the product or its ID is null.
+     * @throws UnsupportedProductTypeException for an unknown type.
+     */
     public void updateProduct(Product product) {
         Objects.requireNonNull(product, "Product cannot be null");
         Objects.requireNonNull(product.getId(), "Product ID cannot be null");
@@ -50,6 +68,14 @@ public class ProductService {
         }
     }
 
+    /**
+     * Deletes the product with the given ID.
+     *
+     * @param id ID of the product to delete.
+     * @throws NullPointerException     if ID is null.
+     * @throws IllegalArgumentException if ID is zero or negative.
+     * @throws ProductNotFoundException when there is no such product.
+     */
     public void deleteProduct(Long id) {
         Objects.requireNonNull(id, "ID cannot be null");
         if (id <= 0) {
@@ -67,10 +93,19 @@ public class ProductService {
         }
     }
 
+    /**
+     * Returns the product with the given ID.
+     *
+     * @param id ID of the product to find.
+     * @return product with the given ID.
+     * @throws NullPointerException     if ID is null.
+     * @throws IllegalArgumentException if ID is zero or negative
+     * @throws ProductNotFoundException when there is no such product.
+     */
     public Product getProductById(Long id) {
         Objects.requireNonNull(id, "ID cannot be null");
         if (id <= 0) {
-            throw new IllegalArgumentException("ID cannot be negative");
+            throw new IllegalArgumentException("ID cannot be negative or zero");
         }
 
         return computerRepository.findById(id)
@@ -82,6 +117,11 @@ public class ProductService {
                 .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
+    /**
+     * Returns all products: computers, smartphones and electronics.
+     *
+     * @return all products.
+     */
     public List<Product> getAllProducts() {
         List<Product> products = new ArrayList<>();
 

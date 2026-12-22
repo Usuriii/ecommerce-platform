@@ -12,6 +12,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.Objects;
 
+/**
+ * Generates the text of the invoice for an order: seller, buyer, items, discount (if any) and total price.
+ */
 @RequiredArgsConstructor
 public class InvoiceGenerator {
 
