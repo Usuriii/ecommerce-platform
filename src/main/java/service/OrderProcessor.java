@@ -16,12 +16,26 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
+/**
+ * Processes orders: generates the invoice, takes products from stock and sets order status.
+ * Only one instance should exist, because two instances would not be thread-safe.
+ */
 @RequiredArgsConstructor
 public class OrderProcessor {
     private final ProductService productService;
     private final InvoiceGenerator invoiceGenerator;
     private final ExecutorService executor = Executors.newFixedThreadPool(4);
 
+    /**
+     * Processes the order, generate invoice, checks that all items are in stock, take the stock and marks
+     * the order as completed.
+     *
+     * @param order the order to process.
+     * @return the created invoice.
+     * @throws NullPointerException if order is null.
+     * @throws OrderProcessingException if the order is rejected.
+     *
+     */
     public String processOrder(Order order) {
         Objects.requireNonNull(order, "Order cannot be null");
 
@@ -52,6 +66,12 @@ public class OrderProcessor {
         }
     }
 
+    /**
+     * Checks that all items are in stock and only then takes them, so a rejected order does not change the stock.
+     * It is synchronized so two orders cannot do it at the same time.
+     *
+     * @param order the order to process
+     */
     private synchronized void decreaseOrderItemsStock(Order order) {
         Map<Long, Integer> summaryOrderItemsQuantity = order.getItems().stream()
                 .collect(Collectors.groupingBy(
@@ -63,10 +83,20 @@ public class OrderProcessor {
         summaryOrderItemsQuantity.forEach((id, quantity) -> findProduct(id).decreaseStock(quantity));
     }
 
+    /**
+     * Processes the order in the background and returns a future with the invoice.
+     *
+     * @param order the order to process
+     * @return a future completed with the invoice
+     */
     public CompletableFuture<String> processOrderAsync(Order order) {
         return CompletableFuture.supplyAsync(() -> processOrder(order), executor);
     }
 
+    /**
+     * Shuts down the thread pool. Waits 30s for running orders to finish then force to shut down.
+     * Call it before exiting the application.
+     */
     public void close() {
         executor.shutdown();
         try {
